@@ -1,0 +1,49 @@
+# 《增廣幼學須知鰲頭雜字大全》清康熙十七年（1678）書林文萃堂刻本，哈佛燕京藏（T 9308 2728），一册四卷。
+# book-index Book 998a1ukohs；原图 R2 页表 998a1ukohs/01（根：Commons「Harvard drs 52498043 … (full resolution).pdf」）。
+# 2026-10-27 A31 立档（新开一部书，试跑用；版式常量都是目测初值，开工前要量）。
+#
+# 页号：源件 64 张，书衣 1 张、封底 1 张单页，其余 62 张是一开一张图，按书脊拆成两个半叶（a 右、b 左）。
+# cv 页号从 1 连续编：1＝书衣（0001），叶 L 的 a/b ＝ 2L−2 / 2L−1，126＝封底（0064）。
+#
+# 版式（目测，未量）：
+# - 四周單邊粗框，**无界行**（坊刻），列靠字距自然分开；大字正文夹双行小注，字号不一；
+# - 「鰲頭」本：多数叶分上下两栏，上栏是插图配大字（雜字部分）或另起的小段文字，下栏是正文；
+#   叶 6、10–12 等整页一栏；叶 54–56 是图表；
+# - cv 目前一页只认一块版面、要界行定列（keben_body_v2 的 Step1 border_detect），两栏与无界行都不支持，见试跑记录。
+id: yxat
+title: 增廣幼學須知鰲頭雜字大全（文萃堂本，哈佛藏）
+edition: keben
+frame: ruled
+writing_mode: vertical-rl
+script: trad
+raw_dir: data_full/yxat
+raw_pattern: "{page}.png"
+leaf_layout: single       # 已按书脊拆成半叶，一页一个半叶
+expected_cols: 10         # 目测初值（半叶约 9–10 大字列，另有书口一条）
+chars_per_line: 20        # 目测初值
+# 试跑页：叶 10（幼學正文，一栏）a/b、叶 30（雜字，上栏插图）a/b
+dev_set: [18, 19, 58, 59]
+# 2026-10-27 A22 自由版式切分第一期（cv #686）：选 keben_free 管线；书衣、空白、封面、星图地图与封底不切
+pipeline: keben_free
+layout_hints:
+  # 依 Sheldon 10-27 逐张人标（原文与逐页表见 guji-workspace 998a1ukohs-*/版面人标/）
+  1-8: skip                # 书衣、空白、内封牌记、图
+  124-126: skip
+  # 列距先验（px，原图）：版里列宽很一致，有它就按等宽网格拟合列（cv column_trace 1.1）
+  9-24: {pitch: 115, cols: 12}
+  9: {splits: [1170], cols: [12, null, 12], blocks: [{}, {kind: skip}, {}]}   # 5b：文字／图／文字
+  10-16: {splits: [360, 1170]}                  # 6a–9a：三栏文字，各 12 列，无界栏
+  25-29: {cols: 16}                             # 13b–15b：上下两栏各 16 列
+  29: {blocks: [{box: [103, 287, 1406, 980]}, {box: [103, 1006, 1406, 2773]}]}   # 15b 混排（下栏 1–2 列两层、3–16 列三层），暂按整体两栏
+  30-34: {pitch: 115, cols: 12}                 # 16a–18a：上下两栏各 12 列
+  35-92: {pitch: 143, splits: [645, 980], cols: [null, null, 10], blocks: [{kind: skip}, {kind: skip}, {}]}   # 18b–47a：上栏图文先不识别，下栏 10 列
+  93-98: {cols: 10}                             # 47b–50a：5 行 10 列，2、4 行矮；49b（p97）有自由排版，只 3 行
+  95: {splits: [1840]}
+  96: {splits: [1880, 1990]}
+  99: {blocks: [{box: [75, 181, 1534, 944], kind: skip}, {box: [75, 969, 1534, 1037], cols: 10}, {box: [75, 1063, 1534, 2770], cols: 10}]}
+  100: {blocks: [{box: [43, 186, 1478, 948], kind: skip}, {box: [43, 972, 1478, 1037], cols: 10}, {box: [43, 1061, 1478, 2787], cols: 10}]}
+  101-102: {cols: [null, 10], blocks: [{kind: skip}, {}]}   # 51b–52a 只有两栏（Sheldon 10-27 确认）：上栏灵活排版先不切
+  113-123: {pitch: 145, splits: [945]}      # 上栏小字鳌头＋下栏 10 列（待人标）
+
+params:
+  block_detect: {banxin: odd_left}   # 版心：奇数页在左、偶数页在右
