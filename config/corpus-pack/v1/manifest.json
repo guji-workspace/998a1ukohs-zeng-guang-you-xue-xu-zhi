@@ -1,0 +1,11 @@
+{
+ "corpus_version": 1,
+ "created": "2026-11-03",
+ "built_with": {
+  "cv_version": "0.6.0",
+  "cv_commit": "8d79dc3d"
+ },
+ "note": "A20 11-04：钉语料前置（config 语料表搬出 cv）",
+ "base": 18,
+ "items": []
+}

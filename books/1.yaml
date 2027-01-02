@@ -1,0 +1,62 @@
+# 《增廣幼學須知鰲頭雜字大全》清康熙十七年（1678）書林文萃堂刻本，哈佛燕京藏（T 9308 2728），一册四卷。
+# book-index Book 998a1ukohs；原图 R2 页表 998a1ukohs/01（根：Commons「Harvard drs 52498043 … (full resolution).pdf」）。
+# 2026-10-27 A31 立档（新开一部书，试跑用；版式常量都是目测初值，开工前要量）。
+#
+# 页号：源件 64 张，书衣 1 张、封底 1 张单页，其余 62 张是一开一张图，按书脊拆成两个半叶（a 右、b 左）。
+# cv 页号从 1 连续编：1＝书衣（0001），叶 L 的 a/b ＝ 2L−2 / 2L−1，126＝封底（0064）。
+#
+# 版式（目测，未量）：
+# - 四周單邊粗框，**无界行**（坊刻），列靠字距自然分开；大字正文夹双行小注，字号不一；
+# - 「鰲頭」本：多数叶分上下两栏，上栏是插图配大字（雜字部分）或另起的小段文字，下栏是正文；
+#   叶 6、10–12 等整页一栏；叶 54–56 是图表；
+# - cv 目前一页只认一块版面、要界行定列（keben_body_v2 的 Step1 border_detect），两栏与无界行都不支持，见试跑记录。
+id: "1"
+aliases: ["yxat"]          # 11-27 册号位数统一改名，旧名读时换新名
+volume: 1               # 册序（2026-11-02 统一册号）：R2 页表 01
+title: 增廣幼學須知鰲頭雜字大全（文萃堂本，哈佛藏）
+edition: keben
+frame: ruled
+writing_mode: vertical-rl
+script: trad
+raw_dir: data_full/yxat
+raw_pattern: "{page}.png"
+leaf_layout: single       # 已按书脊拆成半叶，一页一个半叶
+expected_cols: 10         # 目测初值（半叶约 9–10 大字列，另有书口一条）
+chars_per_line: 20        # 目测初值
+# 试跑页：叶 10（幼學正文，一栏）a/b、叶 30（雜字，上栏插图）a/b
+dev_set: [18, 19, 58, 59]
+# 2026-10-27 A22 自由版式切分第一期（cv #686）：选 keben_free 管线；书衣、空白、封面、星图地图与封底不切
+pipeline: keben_free
+layout_hints:
+  # 依 Sheldon 10-27 逐张人标（原文与逐页表见 guji-workspace 998a1ukohs-*/版面人标/）
+  1-8: skip                # 书衣、空白、内封牌记、图
+  124-126: skip
+  # 列距先验（px，原图）：版里列宽很一致，有它就按等宽网格拟合列（cv column_trace 1.1）
+  # splits 是分栏大约的 y，人标说切几刀就切几刀（cv block_detect 1.3），切位吸到附近的线或空白
+  9-24: {pitch: 115, cols: 12}
+  10-16: {splits: [375, 1170]}                  # 6a–9a：三栏文字，各 12 列，无界栏
+  9:                                            # 5b 上栏（Sheldon 10-28）：右 2 列是标题「歷代國號歌」，左边是小字正文，列宽一半、20 列（331 换行的七言歌）
+    tree: {h: [204, 795, 1592], parts: [{v: [2, 10], parts: [{cols: 2, fmt: plain}, {cols: 20, pitch: 57.5, fmt: plain}]}, {kind: skip}, {cols: 12}]}
+  10-11: {blocks: [{cols: 24, pitch: 57.5, fmt: plain}, {cols: 12}, {cols: 12}]}   # 6a–6b 上栏是小字正文，列宽一半、24 列（Sheldon 10-28；有破损）
+  25-29: {splits: [990], cols: 16}              # 13b–15b：上下两栏各 16 列
+  26-27: {cols: [17, 16]}                       # 14a–14b 上栏 17 列（Sheldon 10-28）
+  29:                                           # 15b 混排：先上下（约 1:2），下栏再左右（右 2 列、左 14 列），左边再上下均分两层（1–2 列两栏、3–16 列三栏）
+    tree: {h: [1, 2], parts: [{cols: 16}, {v: [2, 14], parts: [{cols: 2}, {h: 2, cols: 14}]}]}
+  25:                                           # 13b 上栏右边是「算盤定式」图（题＋算盘），不切；左边文字 9 列
+    tree: {h: [715, 1780], parts: [{v: [625, 725], parts: [{kind: skip}, {cols: 9}]}, {cols: 16}]}
+  30-34: {pitch: 115, splits: [960], cols: 12}  # 16a–18a：上下两栏各 12 列
+  35-92: {pitch: 143, splits: [620, 965], cols: [null, null, 10], blocks: [{kind: skip}, {kind: skip}, {}]}   # 18b–47a：上栏图文先不识别，下栏 10 列
+  35:                                           # 18b 雜字首页：下栏最右是书名大字一列（约两列宽），其余 8 列
+    tree: {h: [330, 345, 1824], parts: [{kind: skip}, {kind: skip}, {v: [250, 1270], parts: [{cols: 1}, {cols: 8}]}]}
+  93-98: {splits: [915, 1045, 1840, 1975], cols: 10}   # 47b–50a：5 行 10 列，2、4 行矮；49b（p97）有自由排版，只 3 行
+  97: {splits: [903, 1039]}
+  98: {splits: [930, 1062, 2192, 2345]}
+  99: {blocks: [{box: [75, 181, 1534, 944], kind: skip}, {box: [75, 969, 1534, 1037], cols: 10}, {box: [75, 1063, 1534, 2770], ruled: true, pitch: 150}]}   # 下栏正文：有界栏但列宽不齐，横界栏处断开
+  100: {blocks: [{box: [43, 186, 1478, 948], kind: skip}, {box: [43, 972, 1478, 1037], cols: 10}, {box: [43, 1061, 1478, 2787], ruled: true, pitch: 150}]}
+  101-102: {splits: [1060], blocks: [{kind: skip}, {ruled: true, pitch: 150}]}   # 51b–52a 只有两栏（Sheldon 10-27 确认）：上栏灵活排版先不切，下栏正文有界栏
+  113-123: {pitch: 145, splits: [945]}      # 上栏小字鳌头＋下栏 10 列（待人标）
+
+params:
+  block_detect: {banxin: odd_left}   # 版心：奇数页在左、偶数页在右
+# 参校本形态（CV0 11-27 补，Sheldon 定先修参校本 bug）：本书没有参校本，声明全书无参照。
+reference_profile: none

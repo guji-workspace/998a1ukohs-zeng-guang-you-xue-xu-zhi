@@ -1,0 +1,5 @@
+# 身份与册号（2026-11-02 A31 统一册号，见 cv open_guji_cv/core/volume_id.py）
+book_id: 998a1ukohs
+book_title: 增廣幼學須知鰲頭雜字大全（清康熙十七年書林文萃堂刻本）
+volume_width: 1          # 全书 1 册 → 1 位（2026-11-28 CV0，册号位数统一；R2 页表仍在 01，norm_vol 至少两位）
+corpus: 1                # 语料总号：书库 v1＋底库 b18（2026-11-04 A20，config 语料表搬出 cv 的前置）
